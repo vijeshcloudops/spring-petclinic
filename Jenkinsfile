@@ -23,14 +23,7 @@ pipeline {
 
         stage('Generate jacoco report') {
             steps {
-                sh '''
-                echo "Checking JaCoCo reports..."
-                
-                ls -lh /var/jenkins_home/workspace/petclinic/target/site/jacoco/
-                test -f /var/jenkins_home/workspace/petclinic/target/site/jacoco/jacoco.xml
-                
-                mvn jacoco:report
-                '''
+                sh 'mvn jacoco:report'
             }
         }
         
