@@ -23,7 +23,14 @@ pipeline {
 
         stage('Generate jacoco report') {
             steps {
-                sh 'mvn jacoco:report'
+                sh '''
+                echo "Checking JaCoCo reports..."
+                
+                ls -lh target/site/jacoco/
+                test -f target/site/jacoco/jacoco.xml
+                
+                mvn jacoco:report
+                '''
             }
         }
         
@@ -31,7 +38,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('sonar-server') {
                     sh '''
-                            mvn clean org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
                             -Dsonar.projectKey=Petclinic \
                             -Dsonar.projectName=Petclinic
                         '''
