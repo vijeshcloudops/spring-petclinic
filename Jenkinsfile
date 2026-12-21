@@ -26,8 +26,8 @@ pipeline {
                 sh '''
                 echo "Checking JaCoCo reports..."
                 
-                ls -lh target/site/jacoco/
-                test -f target/site/jacoco/jacoco.xml
+                ls -lh /var/jenkins_home/workspace/petclinic/target/site/jacoco/
+                test -f /var/jenkins_home/workspace/petclinic/target/site/jacoco/jacoco.xml
                 
                 mvn jacoco:report
                 '''
