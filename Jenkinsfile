@@ -12,18 +12,9 @@ pipeline {
             }
         }
         
-        stage('Compile & test') {
+        stage('Build & Test') {
             steps {
-                sh '''
-                mvn --version
-                mvn clean test
-                '''
-            }
-        }
-
-        stage('Generate jacoco report') {
-            steps {
-                sh 'mvn jacoco:report'
+                sh 'mvn clean test'
             }
         }
         
