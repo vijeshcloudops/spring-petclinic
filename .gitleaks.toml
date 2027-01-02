@@ -1,0 +1,4 @@
+title = "PetClinic Secret Scanning"
+
+[extend]
+useDefault = true

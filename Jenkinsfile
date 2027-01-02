@@ -11,6 +11,23 @@ pipeline {
                 git 'https://github.com/vijeshcloudops/spring-petclinic.git'
             }
         }
+
+        stage('Secret Scanning - Gitleaks') {
+            steps {
+                sh '''
+                    gitleaks git . \
+                        --redact \
+                        --report-format json \
+                        --report-path gitleaks-report.json
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'gitleaks-report.json',
+                                    allowEmptyArchive: true
+                }
+            }
+        }
         
         stage('Build & Test') {
             steps {
